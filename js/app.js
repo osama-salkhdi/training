@@ -1,9 +1,9 @@
 // =====================================================================
 //  منصة تدريب أولمبياد الرياضيات — الواجهة
 // =====================================================================
-import { API, DEMO, hashPw, examPublic, resultFor, gradeAttempt } from './api.js';
-import { importFile, parseText, sanitize, canonNum, isNumQ, numHTML } from './importer.js';
-import { bars3D, pie3D, legend, cssv } from './charts.js';
+import { API, DEMO, hashPw, examPublic, resultFor, gradeAttempt } from './api.js?v=4';
+import { importFile, parseText, sanitize, canonNum, isNumQ, numHTML } from './importer.js?v=4';
+import { bars3D, pie3D, legend, cssv } from './charts.js?v=4';
 
 /* ================= utilities ================= */
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
