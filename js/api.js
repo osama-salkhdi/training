@@ -71,6 +71,7 @@ export function gradeAttempt(e, answers) {
 export function resultFor(e, a, show) {
   return { ...examPublic(e), attempt_id: a.id, score: a.score, max: a.max, duration: a.duration, started_at: a.startedAt, finished_at: a.finishedAt, late: a.late, showAnswers: show,
     questions: (e.questions || []).map(q => ({ id: q.id, text: q.text, options: q.options || [], points: num(q.points) ?? 1, chosen: a.answers[q.id] == null ? null : +a.answers[q.id],
+      chosenText: a.answers[q.id] == null ? null : String(a.answers[q.id]), correctText: show && q.correct != null ? String(q.correct) : null,
       correct: show ? q.correct : null, explanation: show ? q.explanation : null, ok: a.answers[q.id] != null && String(a.answers[q.id]) === String(q.correct), time: (a.qTimes || {})[q.id] ?? null })) };
 }
 function demoFinalize(e, a) {

@@ -659,6 +659,7 @@ begin
            'points', coalesce(public._num(q->>'points'),1), 'chosen', public._num(a.answers->>(q->>'id')),
            'correct', case when v_show then public._num(q->>'correct') end,
            'explanation', case when v_show then q->>'explanation' end,
+           'chosenText', a.answers->>(q->>'id'), 'correctText', case when v_show then q->>'correct' end,
            'ok', (a.answers->>(q->>'id')) is not null and (a.answers->>(q->>'id')) = (q->>'correct'),
            'time', public._num(a.q_times->>(q->>'id')))), '[]'::jsonb)
     into qs from jsonb_array_elements(coalesce(e.data->'questions','[]'::jsonb)) q;
